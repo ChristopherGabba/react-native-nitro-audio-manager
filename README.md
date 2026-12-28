@@ -57,7 +57,7 @@ yarn add react-native-nitro-audio-manager react-native-nitro-modules
     - [`forceOutputToSpeaker()`](#forceoutputtospeaker-void)
     - [`cancelForcedOutputToSpeaker()`](#cancelforcedoutputtospeaker-void)
 - [AudioSession / AudioFocus Management](#audiosession-ios--audiofocus-android-management)
-    - [`configureAudio()`](#configureaudioparams-void)
+    - [`configureAudio()`](#configureaudioparams-promisevoid)
     - [`getAudioSessionStatus()`](#getaudiosessionstatus-audiosessionstatus--audiomanagerstatus--undefined)
     - [`activate()`](#activateoptions-promisevoid)
     - [`deactivate()`](#deactivateoptions-promisevoid)
@@ -301,7 +301,7 @@ Newer android phones / later SDK versions (version 33+) handle Android focus aut
 
 Because of the uniqueness required for each platform and the occasional need to just set one platform (the other may work naturally), a decision was made to allow flexibility with configuring, activating, and deactivating for each platform.
 
-### `configureAudio(params): void`
+### `configureAudio(params): Promise<void>`
 
 Configures a very type-safe **platform-specific audio session**.
 

@@ -101,6 +101,10 @@ export const InputOutputPort = {
    */
   Virtual: 'Virtual',
   /**
+   * An I/O connection to a media device extension (iOS 27.0+).
+   */
+  MediaDeviceExtension: 'MediaDeviceExtension',
+  /**
    * The device type is unknown.
    */
   Unknown: 'Unknown',
@@ -190,10 +194,7 @@ export interface RouteChangeEvent {
 export type InterruptionType = 'began' | 'ended';
 
 export type InterruptionReason =
-  | 'Default'
-  | 'BuiltInMicMuted'
-  | 'RouteDisconnected'
-  | 'AppWasSuspended'; // Deprecated but still kind of valid
+  'Default' | 'BuiltInMicMuted' | 'RouteDisconnected' | 'AppWasSuspended'; // Deprecated but still kind of valid
 
 export interface InterruptionEvent {
   type: InterruptionType;
@@ -374,6 +375,14 @@ export const AudioSessionMode = {
    * Typically, apps of the same type also configure their sessions to use the duckOthers and interruptSpokenAudioAndMixWithOthers options.
    */
   VoicePrompt: 'VoicePrompt',
+  /**
+   * Optimized for short-form video feeds (iOS 26.0+). Allows the system to automatically unmute output when the user shows intent to unmute and avoid interrupting background audio while muted.
+   */
+  ShortFormVideo: 'ShortFormVideo',
+  /**
+   * Provides simultaneous use of the built-in mic/speaker and a secondary audio I/O device with MultiRoute + AllowBluetoothHFP (iOS 26.2+).
+   */
+  DualRoute: 'DualRoute',
 } as const;
 
 export type AudioSessionMode =
@@ -474,6 +483,15 @@ export const AudioSessionCategoryOptions = {
    * If your app uses an audio session category that supports input and output, such as `playAndRecord`, you can set this option to disable the default behavior and continue using the session. Disabling the default behavior may be useful to allow your app to continue playback when recording or monitoring a muted microphone doesn't lead to a poor user experience. When you set this option, playback continues as normal, and the microphone hardware produces sample buffers, but with values of
    */
   OverrideMutedMicrophoneInterruption: 'OverrideMutedMicrophoneInterruption',
+  /**
+   * Enables full-bandwidth Bluetooth input & output recording on supported AirPods/Bluetooth devices (iOS 26.0+).
+   * Compatible with `PlayAndRecord` / `Record` in `Default` mode, and can be combined with `AllowBluetoothHFP` as a fallback.
+   */
+  BluetoothHighQualityRecording: 'BluetoothHighQualityRecording',
+  /**
+   * Enables far-field microphone capture on supported Bluetooth devices (iOS 26.2+).
+   */
+  FarFieldInput: 'FarFieldInput',
 } as const;
 
 export type AudioSessionCategoryOptions =
@@ -485,13 +503,14 @@ export type AudioSessionCategoryOptions =
 export type AudioSessionCompatibleModes = {
   Ambient: 'Default' | 'SpokenAudio';
   SoloAmbient: 'Default' | 'SpokenAudio';
-  Playback: 'Default' | 'MoviePlayback' | 'SpokenAudio' | 'Measurement';
-  Record:
+  Playback:
     | 'Default'
-    | 'VideoRecording'
-    | 'VideoChat'
+    | 'MoviePlayback'
+    | 'SpokenAudio'
     | 'Measurement'
-    | 'SpokenAudio';
+    | 'ShortFormVideo';
+  Record:
+    'Default' | 'VideoRecording' | 'VideoChat' | 'Measurement' | 'SpokenAudio';
   PlayAndRecord:
     | 'Default'
     | 'Measurement'
@@ -500,8 +519,9 @@ export type AudioSessionCompatibleModes = {
     | 'VideoChat'
     | 'GameChat'
     | 'VideoRecording'
-    | 'VoicePrompt';
-  MultiRoute: 'Default' | 'SpokenAudio';
+    | 'VoicePrompt'
+    | 'ShortFormVideo';
+  MultiRoute: 'Default' | 'SpokenAudio' | 'DualRoute';
 };
 
 /**
@@ -512,10 +532,9 @@ export type AudioSessionCompatibleCategoryOptions = {
   Ambient: 'MixWithOthers';
   SoloAmbient: never; // no compatible options, just leave blank
   Playback:
-    | 'MixWithOthers'
-    | 'DuckOthers'
-    | 'InterruptSpokenAudioAndMixWithOthers';
-  Record: 'AllowBluetoothHFP';
+    'MixWithOthers' | 'DuckOthers' | 'InterruptSpokenAudioAndMixWithOthers';
+  Record:
+    'AllowBluetoothHFP' | 'BluetoothHighQualityRecording' | 'FarFieldInput';
   PlayAndRecord:
     | 'MixWithOthers'
     | 'DuckOthers'
@@ -524,11 +543,14 @@ export type AudioSessionCompatibleCategoryOptions = {
     | 'AllowBluetoothA2DP'
     | 'AllowAirPlay'
     | 'DefaultToSpeaker'
-    | 'OverrideMutedMicrophoneInterruption';
+    | 'OverrideMutedMicrophoneInterruption'
+    | 'BluetoothHighQualityRecording'
+    | 'FarFieldInput';
   MultiRoute:
     | 'MixWithOthers'
     | 'DuckOthers'
-    | 'InterruptSpokenAudioAndMixWithOthers';
+    | 'InterruptSpokenAudioAndMixWithOthers'
+    | 'AllowBluetoothHFP';
 };
 
 export type EchoCancelledInputCompatibliteCategories = {
@@ -536,7 +558,7 @@ export type EchoCancelledInputCompatibliteCategories = {
   SoloAmbient: false;
   Playback: false;
   Record: false;
-  MultiRoute: false;
+  MultiRoute: true;
   PlayAndRecord: true;
 };
 
@@ -552,6 +574,7 @@ export type AudioSessionStatus = {
   isEchoCancelledInputEnabled: boolean;
   isEchoCancelledInputAvailable: boolean;
   prefersEchoCancelledInput: boolean;
+  isOutputMuted: boolean;
 };
 
 /**

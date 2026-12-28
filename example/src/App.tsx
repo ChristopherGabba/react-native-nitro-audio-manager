@@ -281,7 +281,7 @@ export default function App() {
                 value={isActivated}
                 onValueChange={async (v) => {
                   if (v) {
-                    configureAudio({
+                    await configureAudio({
                       ios: {
                         category: session?.category as AudioSessionCategory,
                         mode: session?.mode as AudioSessionMode,
@@ -294,7 +294,7 @@ export default function App() {
                     await deactivate({
                       restorePreviousSessionOnDeactivation: true,
                     });
-                    configureAudio({
+                    await configureAudio({
                       ios: {
                         category: AudioSessionCategory.Ambient,
                       },

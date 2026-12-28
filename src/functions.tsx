@@ -137,6 +137,18 @@ export function cancelForcedOutputToSpeaker(): void {
 }
 
 /**
+ * Mutes or unmutes the audio session output on iOS 26.0+.
+ * Useful with `AudioSessionMode.ShortFormVideo` so muted feeds avoid interrupting other audio apps.
+ * No-op on Android and older iOS versions (emits a warning on iOS < 26).
+ *
+ * @platform iOS
+ */
+export async function setOutputMuted(muted: boolean): Promise<void> {
+  if (Platform.OS !== 'ios') return;
+  return AudioManagerHybridObject.setOutputMuted(muted, processWarning);
+}
+
+/**
  * Activates the native audio session or focus on the requested platform(s).
  *
  * This can be a relatively heavy operation on iOS—if you notice UI lock up a little,
@@ -221,17 +233,18 @@ export function getAudioStatus(): StatusResult {
 }
 
 /**
- * Configure the platform‐specific audio session *and* immediately activate it.
- * On iOS this calls configureAudioSession(...) then activate().
- * On Android this calls configureAudioManager(...) then activate().
+ * Configure the platform-specific audio session.
+ * On iOS this runs `configureAudioSession(...)` asynchronously on a dedicated serial audio queue
+ * so it never blocks the JS or UI thread.
+ * On Android this calls `configureAudioManager(...)`.
  */
-export function configureAudio<
+export async function configureAudio<
   T extends AudioSessionCategory,
   M extends AudioSessionCompatibleModes[T],
   N extends AudioSessionCompatibleCategoryOptions[T],
   O extends EchoCancelledInputCompatibliteCategories[T],
->(params: ConfigureAudioAndActivateParams<T, M, N, O>): void {
-  if (params.ios) {
+>(params: ConfigureAudioAndActivateParams<T, M, N, O>): Promise<void> {
+  if (Platform.OS === 'ios' && params.ios) {
     const {
       category,
       mode,
@@ -243,8 +256,8 @@ export function configureAudio<
       prefersEchoCancelledInput = false,
     } = params.ios;
 
-    // 1) configure iOS audio session
-    AudioManagerHybridObject.configureAudioSession(
+    // 1) configure iOS audio session on dedicated serial background queue
+    await AudioManagerHybridObject.configureAudioSession(
       category,
       (mode ?? AudioSessionMode.Default) as any,
       policy,
@@ -257,7 +270,7 @@ export function configureAudio<
     );
   }
 
-  if (params.android) {
+  if (Platform.OS === 'android' && params.android) {
     const {
       focusGain,
       usage,

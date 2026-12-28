@@ -35,6 +35,9 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
+      - name: Check dependency security patches
+        run: yarn test:security
+
       - name: Run unit tests
         run: yarn test --maxWorkers=2 --coverage
 

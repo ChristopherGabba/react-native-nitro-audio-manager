@@ -9,8 +9,10 @@ import type {
   RouteChangeEvent,
 } from './types';
 
-export interface AudioManager
-  extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
+export interface AudioManager extends HybridObject<{
+  ios: 'swift';
+  android: 'kotlin';
+}> {
   /**
    * MARK: Both Platforms
    */
@@ -45,6 +47,10 @@ export interface AudioManager
     warningCallback: (warning: AudioSessionWarning) => void
   ): void;
   cancelForcedOutputToSpeaker(): void;
+  setOutputMuted(
+    muted: boolean,
+    warningCallback: (warning: AudioSessionWarning) => void
+  ): Promise<void>;
   getAudioSessionStatusIOS(): AudioSessionStatus | undefined;
   configureAudioSession(
     category: string,
@@ -56,7 +62,7 @@ export interface AudioManager
     allowHapticsAndSystemSoundsDuringRecording: boolean,
     prefersEchoCancelledInput: boolean,
     warningCallback: (warning: AudioSessionWarning) => void
-  ): void;
+  ): Promise<void>;
   /**
    * MARK: Android Only
    */

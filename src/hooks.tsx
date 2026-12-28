@@ -58,7 +58,7 @@ export function useVolume(): number {
     });
 
     return () => {
-      unsubscribe;
+      unsubscribe();
     };
   }, []);
 

@@ -10,27 +10,27 @@
     "build:ios": "react-native build-ios --scheme AudioManagerExample --mode Debug --extra-params \"-sdk iphonesimulator CC=clang CPLUSPLUS=clang++ LD=clang LDPLUSPLUS=clang++ GCC_OPTIMIZATION_LEVEL=0 GCC_PRECOMPILE_PREFIX_HEADER=YES ASSETCATALOG_COMPILER_OPTIMIZATION=time DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO\""
   },
   "dependencies": {
-    "expo": "57.0.8",
-    "expo-dev-client": "~57.0.9",
-    "expo-device": "~57.0.1",
-    "react": "19.2.3",
-    "react-native": "0.86.0",
+    "expo": "~58.1.5",
+    "expo-dev-client": "~58.0.23",
+    "expo-device": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
     "react-native-element-dropdown": "^2.12.4",
-    "react-native-nitro-modules": "0.36.1"
+    "react-native-nitro-modules": "0.37.2"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^7.25.0",
-    "@expo/metro-config": "~57.0.0",
-    "@react-native-community/cli": "18.0.0",
-    "@react-native-community/cli-platform-android": "18.0.0",
-    "@react-native-community/cli-platform-ios": "18.0.0",
-    "@react-native/babel-preset": "0.86.0",
-    "@react-native/metro-config": "0.86.0",
-    "@react-native/typescript-config": "0.86.0",
+    "@expo/metro-config": "~58.0.29",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/metro-config": "0.88.2",
+    "@react-native/typescript-config": "0.88.2",
     "@types/react": "~19.2.2",
-    "react-native-builder-bob": "^0.40.12",
+    "react-native-builder-bob": "^0.44.2",
     "react-native-monorepo-config": "^0.1.9"
   },
   "engines": {
